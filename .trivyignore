@@ -1,0 +1,3 @@
+# The entrypoint starts as root to fix the data directory's ownership, then drops to the
+# postgres user with gosu. Forcing USER would break volumes created by the stock image.
+DS-0002
