@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+if ! hadolint Dockerfile; then
+	echo "pre-commit: fix what hadolint reports" >&2
+	exit 1
+fi
+
+if ! trivy config --quiet --exit-code 1 .; then
+	echo "pre-commit: fix what trivy reports" >&2
+	exit 1
+fi
